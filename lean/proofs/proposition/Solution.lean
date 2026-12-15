@@ -136,7 +136,7 @@ lemma mixed : (score T.{u} leaves (fun e j => ULift.up.{w} (phi e j)) {⟨(false
   rw [score_eq]
   decide
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u,v,w} := by
+lemma fourLeafObstruction : ¬ wishpool_target_prop.{u,v,w} := by
   intro h
   have hl : ∀ x, IsLeaf T.{u} (leaves x) := by
     intro x y _
@@ -168,3 +168,5 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u,v,w} := by
   have wrong := (ok _).mpr link {⟨(false,false)⟩,⟨(true,true)⟩} (by rw [pair_card]; decide)
   rw [← ULift.down_le,mixed,singlePair] at wrong
   omega
+
+theorem wishpool_disproof : ¬ _root_.wishpool_target_prop := fourLeafObstruction
